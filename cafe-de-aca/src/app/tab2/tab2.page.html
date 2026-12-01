@@ -1,15 +1,113 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
+    <ion-title>Mi pedido</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <div class="pagina-pedido">
+
+    <section class="encabezado-pedido">
+      <span class="subtitulo">CAFÉ DE ACÁ</span>
+      <h1>Mi pedido</h1>
+      <p>Revisá los productos que elegiste.</p>
+    </section>
+
+    @if (productos.length === 0) {
+
+      <div class="pedido-vacio">
+        <div class="icono-vacio">🛍️</div>
+        <h2>Tu pedido está vacío</h2>
+        <p>Agregá productos desde nuestro menú.</p>
+      </div>
+
+    } @else {
+
+      <div class="productos-pedido">
+
+        @for (producto of productos; track producto.id) {
+
+          <ion-card class="pedido-card">
+
+            <ion-card-content>
+
+              <div class="pedido-producto">
+
+                <div>
+                  <ion-card-title>
+                    {{ producto.nombre }}
+                  </ion-card-title>
+
+                  <p>{{ formatearPrecio(producto.precio) }} c/u</p>
+                </div>
+
+                <ion-badge>
+                  {{ formatearPrecio(producto.precio * producto.cantidad) }}
+                </ion-badge>
+
+              </div>
+
+              <div class="pedido-controles">
+
+                <ion-button
+                  size="small"
+                  fill="outline"
+                  (click)="disminuir(producto.id)">
+                  −
+                </ion-button>
+
+                <span>{{ producto.cantidad }}</span>
+
+                <ion-button
+                  size="small"
+                  fill="outline"
+                  (click)="aumentar(producto.id)">
+                  +
+                </ion-button>
+
+                <ion-button
+                  size="small"
+                  fill="clear"
+                  color="danger"
+                  (click)="eliminar(producto.id)">
+                  Eliminar
+                </ion-button>
+
+              </div>
+
+            </ion-card-content>
+
+          </ion-card>
+
+        }
+
+      </div>
+
+      <ion-card class="resumen-pedido">
+
+        <ion-card-content>
+
+          <div class="total-pedido">
+            <strong>Total</strong>
+            <strong>{{ formatearPrecio(total) }}</strong>
+          </div>
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="danger"
+            (click)="vaciarPedido()">
+            Vaciar pedido
+          </ion-button>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    }
+
+  </div>
+
 </ion-content>

@@ -1,4 +1,6 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import type { OnInit } from '@angular/core';
 import {
   IonHeader,
   IonToolbar,
@@ -13,6 +15,7 @@ import {
 } from '@ionic/angular';
 
 import { CafeteriaService } from '../services/cafeteria.service';
+import { PedidoService } from '../services/pedido.service';
 
 @Component({
   selector: 'app-tab1',
@@ -33,6 +36,10 @@ import { CafeteriaService } from '../services/cafeteria.service';
 })
 export class Tab1Page implements OnInit {
 
+  private cafeteriaService = inject(CafeteriaService);
+  private cdr = inject(ChangeDetectorRef);
+  private pedidoService = inject(PedidoService);
+
   categorias: any[] = [];
   productos: any[] = [];
 
@@ -41,16 +48,11 @@ export class Tab1Page implements OnInit {
   cargando = true;
   error = '';
 
-  constructor(
-    private cafeteriaService: CafeteriaService,
-    private cdr: ChangeDetectorRef
-  ) {}
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.cargarDatos();
   }
 
-  cargarDatos() {
+  cargarDatos(): void {
     this.cargando = true;
     this.error = '';
 
@@ -65,17 +67,20 @@ export class Tab1Page implements OnInit {
       error: () => {
         this.error = 'No se pudieron cargar los datos del menú.';
         this.cargando = false;
-
         this.cdr.detectChanges();
       }
     });
   }
 
-  seleccionarCategoria(id: number) {
+  agregarAlPedido(producto: any): void {
+    this.pedidoService.agregar(producto);
+  }
+
+  seleccionarCategoria(id: number): void {
     this.categoriaSeleccionada = id;
   }
 
-  get productosFiltrados() {
+  get productosFiltrados(): any[] {
     if (this.categoriaSeleccionada === 0) {
       return this.productos;
     }
