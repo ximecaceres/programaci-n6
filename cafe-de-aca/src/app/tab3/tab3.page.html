@@ -1,15 +1,84 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
+    <ion-title>Sucursales</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <div class="pagina-sucursales">
+
+    <section class="encabezado-sucursales">
+      <span class="subtitulo">CAFÉ DE ACÁ</span>
+
+      <h1>Encontrá tu sucursal</h1>
+
+      <p>
+        Estamos cerca para compartir
+        un buen momento con vos.
+      </p>
+    </section>
+
+    <div class="lista-sucursales">
+
+      <ion-card class="sucursal-card">
+        <ion-card-header>
+          <ion-card-title>Casona Mariscal</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Asunción, Paraguay</p>
+          <ion-button expand="block"
+            href="https://maps.app.goo.gl/jFghUYESBbVKmh9v8"
+            target="_blank">
+            Ver ubicación
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="sucursal-card">
+        <ion-card-header>
+          <ion-card-title>Villa Morra</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Asunción, Paraguay</p>
+          <ion-button expand="block"
+            href="https://maps.app.goo.gl/Me9m45h5uLG59qNt5"
+            target="_blank">
+            Ver ubicación
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="sucursal-card">
+        <ion-card-header>
+          <ion-card-title>Los Laureles</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Asunción, Paraguay</p>
+          <ion-button expand="block"
+            href="https://maps.app.goo.gl/LfodqZGgwTHLNyG59"
+            target="_blank">
+            Ver ubicación
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="sucursal-card">
+        <ion-card-header>
+          <ion-card-title>Paseo Galería</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Asunción, Paraguay</p>
+          <ion-button expand="block"
+            href="https://maps.app.goo.gl/CfEEDoaZpssXjf776"
+            target="_blank">
+            Ver ubicación
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+  </div>
+
 </ion-content>

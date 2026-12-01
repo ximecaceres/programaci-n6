@@ -1,0 +1,88 @@
+ion-header {
+  ion-toolbar {
+    --background: #f5eee3;
+    --color: #543c2d;
+  }
+
+  ion-title {
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+}
+
+ion-content {
+  --background: #faf7f1;
+}
+
+.pagina-sucursales {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  color: #543c2d;
+}
+
+.encabezado-sucursales {
+  background: #e9ddca;
+  border-radius: 20px;
+  padding: 30px 25px;
+  margin-bottom: 25px;
+}
+
+.subtitulo {
+  color: #887052;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.encabezado-sucursales h1 {
+  font-size: 30px;
+  margin: 12px 0;
+  font-weight: 800;
+}
+
+.encabezado-sucursales p {
+  color: #735d49;
+  line-height: 1.5;
+}
+
+.lista-sucursales {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.sucursal-card {
+  margin: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(83, 60, 45, 0.07);
+}
+
+.sucursal-card ion-card-title {
+  color: #543c2d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sucursal-card p {
+  color: #887969;
+  margin-bottom: 15px;
+}
+
+.sucursal-card ion-button {
+  --background: #59634a;
+  --color: #ffffff;
+  --border-radius: 12px;
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  .pagina-sucursales {
+    padding: 35px;
+  }
+
+  .lista-sucursales {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
