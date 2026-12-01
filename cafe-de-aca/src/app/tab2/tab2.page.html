@@ -94,13 +94,30 @@
             <strong>{{ formatearPrecio(total) }}</strong>
           </div>
 
-          <ion-button
-            expand="block"
-            fill="outline"
-            color="danger"
-            (click)="vaciarPedido()">
-            Vaciar pedido
-          </ion-button>
+          <div class="acciones-pedido">
+
+            <!-- Al presionar este botón, se prepara el pedido y se abre WhatsApp. -->
+            <ion-button
+              expand="block"
+              class="boton-whatsapp"
+              (click)="enviarPedidoWhatsApp()">
+              💬 Continuar con el pedido por WhatsApp
+            </ion-button>
+
+            <p class="ayuda-whatsapp">
+              Se abrirá WhatsApp con el detalle de tu pedido
+              para que puedas revisarlo y enviarlo.
+            </p>
+
+            <ion-button
+              expand="block"
+              fill="outline"
+              color="danger"
+              (click)="vaciarPedido()">
+              Vaciar pedido
+            </ion-button>
+
+          </div>
 
         </ion-card-content>
 

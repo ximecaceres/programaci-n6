@@ -100,3 +100,29 @@ ion-content {
   font-size: 20px;
   margin-bottom: 18px;
 }
+
+.acciones-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boton-whatsapp {
+  --background: #25d366;
+  --background-hover: #20bd5a;
+  --background-activated: #1da851;
+  --color: #ffffff;
+  --border-radius: 12px;
+
+  font-weight: 700;
+  text-transform: none;
+  margin: 0;
+}
+
+.ayuda-whatsapp {
+  color: #887969;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0 0 5px;
+}
