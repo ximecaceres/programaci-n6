@@ -1,8 +1,15 @@
 
+/* Colores generales de Café de Acá */
 ion-header {
   ion-toolbar {
     --background: #f5eee3;
     --color: #543c2d;
+    --min-height: 62px;
+  }
+
+  ion-title {
+    font-weight: 700;
+    letter-spacing: 1px;
   }
 }
 
@@ -10,18 +17,30 @@ ion-content {
   --background: #faf7f1;
 }
 
+/* Contenedor principal */
 .pagina-pedido {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 36px);
+  padding-bottom: 45px;
   color: #543c2d;
 }
 
+/* Encabezado de Mi pedido */
 .encabezado-pedido {
-  margin-bottom: 25px;
+  background: linear-gradient(135deg, #eee3d2, #e5d5bd);
+  border-radius: 24px;
+  padding: clamp(30px, 5vw, 45px);
+  margin-bottom: 32px;
+  box-shadow: 0 8px 25px rgba(83, 60, 45, 0.06);
 }
 
 .subtitulo {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 8px 13px;
+  border-radius: 20px;
   color: #887052;
   font-size: 11px;
   font-weight: 700;
@@ -29,78 +48,156 @@ ion-content {
 }
 
 .encabezado-pedido h1 {
-  font-size: 30px;
-  margin: 10px 0;
+  color: #543c2d;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 18px 0;
 }
 
-.encabezado-pedido p,
-.pedido-producto p {
-  color: #887969;
+.encabezado-pedido p {
+  color: #735d49;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
 }
 
+/* Cuando todavía no hay productos */
 .pedido-vacio {
-  background: white;
-  border-radius: 16px;
-  padding: 40px 20px;
+  background: #ffffff;
+  border: 1px solid rgba(84, 60, 45, 0.06);
+  border-radius: 18px;
+  padding: 45px 20px;
   text-align: center;
+  box-shadow: 0 5px 18px rgba(83, 60, 45, 0.06);
 }
 
 .icono-vacio {
-  font-size: 45px;
+  font-size: 50px;
+  margin-bottom: 12px;
+}
+
+.pedido-vacio h2 {
+  color: #543c2d;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 10px 0;
 }
 
 .pedido-vacio p {
   color: #887969;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Lista de productos */
+.productos-pedido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 17px;
+  align-items: stretch;
 }
 
 .pedido-card,
 .resumen-pedido {
-  margin: 0 0 15px;
-  border-radius: 15px;
-  background: white;
-  box-shadow: 0 3px 12px rgba(83, 60, 45, 0.07);
+  width: 100%;
+  margin: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(84, 60, 45, 0.06);
+  box-shadow: 0 5px 18px rgba(83, 60, 45, 0.06);
 }
 
+.pedido-card ion-card-content,
+.resumen-pedido ion-card-content {
+  padding: 20px;
+}
+
+/* Nombre y precio de cada producto */
 .pedido-producto {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .pedido-producto ion-card-title {
   color: #543c2d;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
 }
 
 .pedido-producto p {
+  color: #887969;
   font-size: 13px;
+  margin-top: 8px;
 }
 
 .pedido-producto ion-badge {
-  --background: #e9ddca;
-  --color: #543c2d;
+  --background: #eee5d8;
+  --color: #735d49;
+  border-radius: 20px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
+/* Botones para modificar cantidades */
 .pedido-controles {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 15px;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.pedido-controles ion-button {
+  --border-radius: 10px;
+  --border-color: rgba(89, 99, 74, 0.4);
+  --color: #59634a;
+  --box-shadow: none;
+
+  font-weight: 700;
+  text-transform: none;
+  margin: 0;
 }
 
 .pedido-controles span {
-  font-weight: 700;
+  color: #543c2d;
+  background: #eee5d8;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-weight: 800;
+  min-width: 38px;
+  text-align: center;
+}
+
+/* Botón para eliminar productos */
+.pedido-controles ion-button[color="danger"] {
+  --color: #a34f43;
+  font-size: 12px;
+}
+
+/* Resumen del pedido */
+.resumen-pedido {
+  margin-top: 22px;
 }
 
 .total-pedido {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #543c2d;
   font-size: 20px;
-  margin-bottom: 18px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(84, 60, 45, 0.12);
 }
 
+/* Botones finales */
 .acciones-pedido {
   display: flex;
   flex-direction: column;
@@ -113,7 +210,9 @@ ion-content {
   --background-activated: #1da851;
   --color: #ffffff;
   --border-radius: 12px;
+  --box-shadow: none;
 
+  font-size: 13px;
   font-weight: 700;
   text-transform: none;
   margin: 0;
@@ -122,7 +221,57 @@ ion-content {
 .ayuda-whatsapp {
   color: #887969;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.6;
   text-align: center;
   margin: 0 0 5px;
+}
+
+.acciones-pedido ion-button[color="danger"] {
+  --border-radius: 12px;
+  --border-color: rgba(163, 79, 67, 0.5);
+  --color: #a34f43;
+
+  font-weight: 700;
+  text-transform: none;
+  margin: 0;
+}
+
+/* Ajustes para computadoras */
+@media (min-width: 768px) {
+  .pagina-pedido {
+    padding: 35px;
+  }
+
+  .productos-pedido {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pedido-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .pedido-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(83, 60, 45, 0.11);
+  }
+}
+
+/* Ajustes para celulares */
+@media (max-width: 600px) {
+  .encabezado-pedido {
+    padding: 30px 22px;
+    border-radius: 19px;
+  }
+
+  .encabezado-pedido h1 {
+    font-size: 30px;
+  }
+
+  .pedido-producto {
+    align-items: flex-start;
+  }
+
+  .total-pedido {
+    font-size: 18px;
+  }
 }
