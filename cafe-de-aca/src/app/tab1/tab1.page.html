@@ -9,28 +9,41 @@
 
   <div class="pagina-menu">
 
+    <!-- Presentación principal de la cafetería -->
     <section class="bienvenida">
-      <span class="subtitulo">UN LUGAR PARA DISFRUTAR</span>
 
-      <h1>Un buen momento<br>empieza con un café.</h1>
+      <div class="bienvenida-contenido">
 
-      <p>
-        Sabores especiales, momentos únicos
-        y el placer de compartir.
-      </p>
+        <span class="subtitulo">UN LUGAR PARA DISFRUTAR</span>
 
-      <div class="decoracion-cafe">☕</div>
+        <h1>
+          Un buen momento<br>
+          empieza con un café.
+        </h1>
+
+        <p>
+          Sabores especiales, momentos únicos
+          y el placer de compartir.
+        </p>
+
+      </div>
+
+      <div class="decoracion-cafe" aria-hidden="true">☕</div>
+
     </section>
 
+    <!-- Sección donde aparecen los productos -->
     <section class="seccion-menu">
 
       <div class="encabezado-seccion">
+
         <div>
           <span class="texto-pequeno">DESCUBRÍ</span>
           <h2>Nuestro menú</h2>
         </div>
 
         <ion-badge>Hecho con cariño</ion-badge>
+
       </div>
 
       <p class="descripcion">
@@ -52,9 +65,24 @@
 
       } @else {
 
+        <!-- Filtros para elegir una categoría -->
+        <div class="encabezado-categorias">
+
+          <div>
+            <span class="texto-pequeno">ELEGÍ A TU GUSTO</span>
+            <h3>Explorá por categoría</h3>
+          </div>
+
+          <span class="contador-categorias">
+            {{ categorias.length + 1 }} opciones
+          </span>
+
+        </div>
+
         <div class="filtros-categorias">
 
           <ion-button
+            class="categoria-boton"
             [fill]="categoriaSeleccionada === 0 ? 'solid' : 'outline'"
             (click)="seleccionarCategoria(0)">
             Todas
@@ -63,6 +91,7 @@
           @for (categoria of categorias; track categoria.id) {
 
             <ion-button
+              class="categoria-boton"
               [fill]="categoriaSeleccionada === categoria.id ? 'solid' : 'outline'"
               (click)="seleccionarCategoria(categoria.id)">
               {{ categoria.nombre }}
@@ -72,9 +101,18 @@
 
         </div>
 
+        <!-- Título y cantidad de productos encontrados -->
         <div class="encabezado-productos">
-          <h2>Productos del menú</h2>
-          <span>{{ productosFiltrados.length }} productos</span>
+
+          <div>
+            <span class="texto-pequeno">PARA CADA MOMENTO</span>
+            <h2>Productos del menú</h2>
+          </div>
+
+          <span class="contador-productos">
+            {{ productosFiltrados.length }} productos
+          </span>
+
         </div>
 
         @if (productosFiltrados.length === 0) {
@@ -85,6 +123,7 @@
 
         } @else {
 
+          <!-- Tarjetas de todos los productos -->
           <div class="productos">
 
             @for (producto of productosFiltrados; track producto.id) {
@@ -93,14 +132,16 @@
 
                 <ion-card-content>
 
-                  <ion-card-title>
+                  <ion-card-title class="producto-nombre">
                     {{ producto.nombre }}
                   </ion-card-title>
 
                   @if (producto.descripcion) {
+
                     <p class="producto-descripcion">
                       {{ producto.descripcion }}
                     </p>
+
                   }
 
                   <div class="producto-pie">
@@ -110,15 +151,19 @@
                     </strong>
 
                     @if (producto.destacado) {
+
                       <ion-badge class="producto-destacado">
                         Destacado
                       </ion-badge>
+
                     }
 
                   </div>
 
+                  <!-- Agrega el producto al pedido -->
                   <ion-button
-                    size="small"
+                    expand="block"
+                    class="boton-agregar"
                     (click)="agregarAlPedido(producto)">
                     Agregar al pedido
                   </ion-button>
@@ -137,11 +182,15 @@
 
     </section>
 
+    <!-- Mensaje final de la cafetería -->
     <section class="destacado">
 
       <span>UNA PAUSA ESPECIAL</span>
 
-      <h2>Tu momento favorito<br>está por comenzar.</h2>
+      <h2>
+        Tu momento favorito<br>
+        está por comenzar.
+      </h2>
 
       <p>
         Explorá nuestras opciones y elegí
