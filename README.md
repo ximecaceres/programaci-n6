@@ -121,7 +121,11 @@ npm run build
 
 ## APK
 
-Cuando se genere el APK de Android, guardalo en la carpeta `entrega/`. Se puede conservar el nombre original `app-debug.apk` o renombrarlo, por ejemplo, como `Cafe-de-Aca.apk`.
+El APK de depuración fue generado y probado en un dispositivo Android.
+
+Se encuentra disponible en:
+
+[Descargar Café de Acá](entrega/Cafe-de-Aca.apk)
 
 ## Organización del repositorio
 
